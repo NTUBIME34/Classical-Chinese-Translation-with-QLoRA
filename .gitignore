@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Large model files (don't push base models or cache)
+*.pt
+*.pth
+*.bin
+*.safetensors
+cache/
+model_cache/
+pretrained_models/
+huggingface_cache/
+
+# Intermediate training checkpoints (too large to push)
+adapter_checkpoint_train/
+adapter_checkpoint_llama31_tw8b/
+checkpoint-*/
+
+# Weights & Biases
+wandb/
+.wandb/
+
+# Data files (optional - keep if sharing, remove for smaller repos)
+*.json
+data/private_test.json
+data/train.json
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Specific to this project
+yolo11*.pt
+convert_to_igcg.py
+ERROR/
+credentials/
+.env

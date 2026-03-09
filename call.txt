@@ -1,0 +1,33 @@
+train_lora
+
+
+pip install wandb
+wandb login
+
+python3 train_lora.py \
+  --model_name Qwen/Qwen3-4B \
+  --train_file data/train.json \
+  --output_dir adapter_checkpoint_ \
+  --max_length 1024 \
+  --lora_r 32 --lora_alpha 64 --lora_dropout 0.05 \
+  --lr 1e-4 --epochs 3 \
+  --per_device_train_batch_size 4 \
+  --gradient_accumulation_steps 8 \
+  --warmup_ratio 0.05 \
+  --use_wandb --wandb_project adl2025-hw2 \
+  --wandb_run_name a6000-qwen3-4b-r32a64
+
+
+infer_generate.py
+
+python3 infer_generate.py \
+  --base_model Qwen/Qwen3-4B \
+  --adapter_path ${ADAPTER_CHECKPOINT} \
+  --input_json "${INPUT_PATH}" \
+  --output_json "${OUTPUT_PATH}"
+
+
+python3 ppl.py \
+  --base_model_path Qwen/Qwen3-4B \
+  --peft_path adapter_checkpoint_debug \
+  --test_data_path data/public_test.json
